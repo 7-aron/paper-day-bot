@@ -255,3 +255,19 @@ def test_report_end_to_end(tmp_path, monkeypatch):
     rep.run(fb, now)   # re-run same day replaces the equity row
     assert (tmp_path / "e.csv").read_text().count("\n") == 2
     assert (tmp_path / "t.csv").read_text().count("\n") == 2
+
+
+def test_session_loop_runs_until_close(monkeypatch):
+    import time as _t
+    states = iter([True, True, False])
+    calls = []
+
+    class LB(FakeBroker):
+        def clock(self):
+            return NS(timestamp=at(10, 0), is_open=next(states), next_open=at(10, 0) + timedelta(days=1),
+                      next_close=at(16, 0))
+
+    monkeypatch.setattr(trader, "run", lambda b, s=None: calls.append(1) or 0)
+    monkeypatch.setattr(_t, "sleep", lambda x: None)
+    assert trader.session_loop(LB(at(10, 0)), max_minutes=10) == 0
+    assert len(calls) == 2

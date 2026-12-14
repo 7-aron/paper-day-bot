@@ -178,9 +178,49 @@ def run(broker, s: Settings = SETTINGS, now_override=None) -> int:
     return 0
 
 
+def session_loop(broker, max_minutes: float, every: int = 5, s: Settings = SETTINGS) -> int:
+    """Stay up for the whole session: one pass right after each 5-minute bar
+    closes, until the market closes (and we are flat) or max_minutes runs out.
+    If started shortly before the open, wait for it."""
+    import time as _t
+    from .broker import NY
+
+    deadline = _t.monotonic() + max_minutes * 60
+    passes = 0
+    while _t.monotonic() < deadline:
+        try:
+            clock = broker.clock()
+            now = clock.timestamp.astimezone(NY)
+            if not clock.is_open:
+                wait = (clock.next_open - clock.timestamp).total_seconds()
+                if passes == 0 and 0 < wait < 75 * 60 and _t.monotonic() + wait < deadline:
+                    print(f"Market opens in {wait/60:.0f} min; waiting.", flush=True)
+                    _t.sleep(wait + 5)
+                    continue
+                print("Market closed; session loop done.", flush=True)
+                return 0
+            run(broker, s)
+            passes += 1
+        except Exception as e:   # keep going; one bad pass must not end the day
+            Journal(datetime.now(NY).strftime("%Y-%m-%d")).action("pass_error", error=str(e)[:300])
+            now = datetime.now(NY)
+        # sleep until 20s after the next bar boundary, so the bar we read has closed
+        nxt = now.replace(second=0, microsecond=0) + timedelta(minutes=every - now.minute % every, seconds=20)
+        _t.sleep(max(5.0, (nxt - now).total_seconds()))
+    print("Time budget used up; a later run takes over.", flush=True)
+    return 0
+
+
 def main():
+    import argparse
     from .broker import Broker
-    sys.exit(run(Broker()))
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--loop", action="store_true", help="run passes every 5 minutes until the close")
+    ap.add_argument("--max-minutes", type=float, default=345)
+    a = ap.parse_args()
+    b = Broker()
+    sys.exit(session_loop(b, a.max_minutes) if a.loop else run(b))
 
 
 if __name__ == "__main__":

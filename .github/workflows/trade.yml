@@ -1,14 +1,7 @@
-name: Trade (paper)
+name: Trade once (paper)
 
+# A single trading pass, run by hand. The daily schedule lives in session.yml.
 on:
-  schedule:
-    # Every 10 minutes, 13:00-20:59 UTC, Mon-Fri. Covers US market hours in
-    # both summer (13:30-20:00 UTC) and winter (14:30-21:00 UTC); the bot asks
-    # Alpaca whether the market is open and exits immediately if not.
-    - cron: "*/10 13-20 * * 1-5"
-    # Extra passes in the last half hour of both summer and winter sessions,
-    # so "flat by the close" happens even if a scheduled run is late.
-    - cron: "43,47,53 19,20 * * 1-5"
   workflow_dispatch:
 
 concurrency:
