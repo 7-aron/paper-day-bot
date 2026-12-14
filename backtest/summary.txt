@@ -1,0 +1,7 @@
+Days: 120 (2026-06-24 to 2026-12-11)
+Total P&L: $-3,090.22 (-3.09%) on $100,000
+Trades: 695 | win rate: 42%
+Avg win $134.02 | avg loss $-103.60 | profit factor 0.93
+Winning days: 44% | best day $1,992.91 | worst day $-1,238.66
+Max drawdown: -6.93% | Sharpe (daily, annualised): -0.92
+Exits: end of day 317, stop 281, target 97
