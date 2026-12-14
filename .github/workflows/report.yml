@@ -1,0 +1,51 @@
+name: Daily P&L report
+
+on:
+  schedule:
+    # 21:15 UTC Mon-Fri = after the US close in both summer and winter.
+    - cron: "15 21 * * 1-5"
+  workflow_dispatch:
+
+concurrency:
+  group: trader
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Build report
+        id: build
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: python -m bot.report
+      - name: Save report
+        if: steps.build.outputs.report != ''
+        run: |
+          git config user.name "paper-day-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add reports/ trades.csv equity.csv
+          git commit -m "Daily report $(date -u +%F)" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+      - name: Post report as an issue (GitHub emails it to you)
+        if: steps.build.outputs.report != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ steps.build.outputs.title }}
+          REPORT: ${{ steps.build.outputs.report }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          { cat "$REPORT"; echo; echo "@$OWNER"; } > body.md
+          gh issue create --title "$TITLE" --body-file body.md
