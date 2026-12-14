@@ -1,0 +1,4 @@
+date,symbol,side,qty,entry,exit,pnl,exit_reason
+2026-12-14,COIN,short,153.0,97.47,95.84,249.39,closed by bot
+2026-12-14,MSFT,short,34.0,437.09,428.7921,282.13,target hit
+2026-12-14,SPY,short,21.0,706.078571,700.1705,124.07,closed by bot
