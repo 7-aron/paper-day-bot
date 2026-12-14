@@ -6,6 +6,10 @@ on:
       days:
         description: "How many past trading days to replay"
         default: "120"
+      dump_bars:
+        description: "Also save raw 5-minute bars (for research)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -25,7 +29,7 @@ jobs:
         env:
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
-        run: python -m bot.backtest --days "${{ inputs.days }}" --out backtest
+        run: python -m bot.backtest --days "${{ inputs.days }}" --out backtest ${{ inputs.dump_bars && '--dump-bars' || '' }}
       - name: Save results
         run: |
           git config user.name "paper-day-bot"

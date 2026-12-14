@@ -162,7 +162,7 @@ def summarize(daily: pd.DataFrame, trades: pd.DataFrame, start_equity: float) ->
     return "\n".join(l for l in lines if l)
 
 
-def run(days: int, s: Settings = SETTINGS, equity: float = 100_000.0):
+def run(days: int, s: Settings = SETTINGS, equity: float = 100_000.0, dump=None):
     from alpaca.trading.requests import GetCalendarRequest
 
     from .broker import NY, Broker
@@ -186,6 +186,8 @@ def run(days: int, s: Settings = SETTINGS, equity: float = 100_000.0):
                                                     feed=DataFeed.IEX)).df
         if df.empty:
             continue
+        if dump is not None:
+            dump.append(df)
         per = {}
         for sym, g in df.groupby(level=0):
             g = g.droplevel(0)
@@ -212,11 +214,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=120)
     ap.add_argument("--out", default="backtest")
+    ap.add_argument("--dump-bars", action="store_true", help="also save the raw 5-min bars for offline research")
     a = ap.parse_args()
-    daily, trades, report = run(a.days)
+    chunks = [] if a.dump_bars else None
+    daily, trades, report = run(a.days, dump=chunks)
     from pathlib import Path
     out = Path(a.out)
     out.mkdir(exist_ok=True)
+    if chunks:
+        pd.concat(chunks).reset_index().to_csv(out / "bars.csv.gz", index=False)
     daily.to_csv(out / "daily.csv", index=False)
     trades.to_csv(out / "trades.csv", index=False)
     (out / "summary.txt").write_text(report + "\n")
