@@ -12,7 +12,7 @@ from bot.risk import AccountState, daily_loss_limit_hit, position_size, should_f
 from bot.strategy import Signal, Skip, evaluate, market_bias, plan_order
 
 NY = ZoneInfo("America/New_York")
-S = Settings()
+S = Settings(min_relative_volume=1.2, reward_to_risk=2.0)   # fixed values so the tests stay readable
 DAY = datetime(2026, 12, 15, tzinfo=NY)
 
 
@@ -163,7 +163,7 @@ def spy_up():
 
 
 def test_pass_places_bracket_order():
-    s = Settings(universe=["X"])
+    s = Settings(universe=["X"], min_relative_volume=1.2, reward_to_risk=2.0)
     fb = FakeBroker(at(9, 51), bars={"X": bars_from(OR + [(100.2, 101.4, 100.1, 101.3, 3000)]), "SPY": spy_up()})
     trader.run(fb, s, now_override=at(9, 51))
     assert len(fb.submitted) == 1
@@ -173,7 +173,7 @@ def test_pass_places_bracket_order():
 
 
 def test_pass_does_not_retrade_symbol():
-    s = Settings(universe=["X"])
+    s = Settings(universe=["X"], min_relative_volume=1.2, reward_to_risk=2.0)
     o = NS(client_order_id="orb-2026-12-15-X", status="filled", filled_qty="10", symbol="X")
     fb = FakeBroker(at(10, 1), orders=[o], bars={"X": bars_from(OR + [(100.2, 101.4, 100.1, 101.3, 3000)]), "SPY": spy_up()})
     trader.run(fb, s, now_override=at(10, 1))
@@ -194,7 +194,7 @@ def test_pass_flattens_before_close():
 
 def test_pass_closes_leftover_position():
     fb = FakeBroker(at(9, 35), positions=[NS(symbol="OLD", qty="5")])
-    trader.run(fb, Settings(universe=["X"]), now_override=at(9, 35))
+    trader.run(fb, Settings(universe=["X"], min_relative_volume=1.2, reward_to_risk=2.0), now_override=at(9, 35))
     assert fb.closed == ["OLD"] and fb.submitted == []
 
 
@@ -219,7 +219,7 @@ def test_build_trades_pairs_entries_and_exits():
 
 def test_backtest_day_hits_target():
     from bot.backtest import simulate_day
-    s = Settings(universe=["X"])
+    s = Settings(universe=["X"], min_relative_volume=1.2, reward_to_risk=2.0)
     rows = OR + [(100.2, 101.4, 100.1, 101.3, 3000), (101.3, 101.6, 101.2, 101.5, 1500),
                  (101.5, 105, 101.4, 104.8, 2000)] + [(104.8, 104.9, 104.7, 104.8, 1000)] * 70
     spy = bars_from([(600, 601, 599.5, 600.5, 1000)] * 3 + [(600.5, 602, 600.4, 601.9, 1500)] * 75)
@@ -229,7 +229,7 @@ def test_backtest_day_hits_target():
 
 def test_backtest_day_flattens_at_close():
     from bot.backtest import simulate_day
-    s = Settings(universe=["X"])
+    s = Settings(universe=["X"], min_relative_volume=1.2, reward_to_risk=2.0)
     rows = OR + [(100.2, 101.4, 100.1, 101.3, 3000)] + [(101.3, 101.6, 101.2, 101.5, 1000)] * 74
     spy = bars_from([(600, 601, 599.5, 600.5, 1000)] * 3 + [(600.5, 602, 600.4, 601.9, 1500)] * 75)
     pnl, trades = simulate_day({"X": bars_from(rows), "SPY": spy}, s, 100_000)

@@ -12,7 +12,7 @@ holds anything overnight, and emails a P&L summary every evening.
 **Strategy: opening-range breakout.** The first 15 minutes of the session
 (9:30–9:45 New York time, 14:30–14:45 UK in winter) set a high and a low.
 After that, if a liquid stock closes a 5-minute bar *above* that high on
-above-average volume, above its VWAP, while the market (SPY) is also above
+at least 2x its average volume so far today, above its VWAP, while the market (SPY) is also above
 its VWAP, the bot buys. The mirror image (break *below* the low in a weak
 market) is a short. It won't chase a move that has already run more than half
 a range, and it stops looking for new trades at 13:30 New York time.
@@ -27,7 +27,7 @@ broker together, so the exits work even between bot runs.
 | Max loss per trade (if the stop is hit) | 0.5% of the account |
 | Max size of one position | 15% of the account |
 | Stop-loss | middle of the opening range |
-| Take-profit | 2× the stop distance |
+| Take-profit | 3× the stop distance |
 | Max open positions at once | 4 |
 | Max trades per day | 8, one per stock |
 | Daily loss limit | down 2% on the day → close everything, stop until tomorrow |
