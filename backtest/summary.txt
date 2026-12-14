@@ -1,7 +1,7 @@
 Days: 250 (2025-12-15 to 2026-12-11)
-Total P&L: $-5,095.29 (-5.10%) on $100,000
-Trades: 1453 | win rate: 42%
-Avg win $132.85 | avg loss $-103.86 | profit factor 0.94
-Winning days: 45% | best day $1,922.11 | worst day $-1,210.08
-Max drawdown: -12.69% | Sharpe (daily, annualised): -0.72
-Exits: end of day 652, stop 603, target 198
+Total P&L: $4,643.24 (+4.64%) on $100,000
+Trades: 505 | win rate: 44%
+Avg win $144.51 | avg loss $-98.67 | profit factor 1.17
+Winning days: 38% | best day $960.75 | worst day $-536.52
+Max drawdown: -4.19% | Sharpe (daily, annualised): 1.16
+Exits: end of day 297, stop 173, target 35
