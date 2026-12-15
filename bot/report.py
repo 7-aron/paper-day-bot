@@ -140,6 +140,9 @@ def run(broker, now_ny):
     from alpaca.trading.requests import GetCalendarRequest
 
     day = now_ny.date()
+    if getattr(broker, "clock", None) and broker.clock().is_open:
+        print("Market is still open; the report runs after the close.")
+        return None
     cal = broker.trading.get_calendar(GetCalendarRequest(start=day, end=day))
     if not cal:
         print("Market was closed today; no report.")

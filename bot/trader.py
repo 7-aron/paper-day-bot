@@ -207,8 +207,8 @@ def session_loop(broker, max_minutes: float, every: int = 5, s: Settings = SETTI
         # sleep until 20s after the next bar boundary, so the bar we read has closed
         nxt = now.replace(second=0, microsecond=0) + timedelta(minutes=every - now.minute % every, seconds=20)
         _t.sleep(max(5.0, (nxt - now).total_seconds()))
-    print("Time budget used up; a later run takes over.", flush=True)
-    return 0
+    print("Time budget used up; handing over to a fresh run.", flush=True)
+    return 3   # the workflow starts a follow-up run on this exit code
 
 
 def main():

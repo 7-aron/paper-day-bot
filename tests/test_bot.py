@@ -269,5 +269,25 @@ def test_session_loop_runs_until_close(monkeypatch):
 
     monkeypatch.setattr(trader, "run", lambda b, s=None: calls.append(1) or 0)
     monkeypatch.setattr(_t, "sleep", lambda x: None)
-    assert trader.session_loop(LB(at(10, 0)), max_minutes=10) == 0
+    assert trader.session_loop(LB(at(10, 0)), max_minutes=10) == 0   # market closed -> done
     assert len(calls) == 2
+
+
+def test_session_loop_hands_over_when_budget_runs_out(monkeypatch):
+    import time as _t
+    clock = [0.0]
+    monkeypatch.setattr(_t, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(_t, "sleep", lambda x: clock.__setitem__(0, clock[0] + x))
+    monkeypatch.setattr(trader, "run", lambda b, s=None: 0)
+
+    class OpenB(FakeBroker):
+        def clock(self):
+            return NS(timestamp=at(15, 0), is_open=True, next_open=at(9, 30), next_close=at(16, 0))
+
+    assert trader.session_loop(OpenB(at(15, 0)), max_minutes=12) == 3
+
+
+def test_report_skips_while_market_open(tmp_path, monkeypatch):
+    import bot.report as rep
+    fb = NS(clock=lambda: NS(is_open=True))
+    assert rep.run(fb, datetime(2026, 12, 15, 10, 25, tzinfo=NY)) is None
