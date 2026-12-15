@@ -3,3 +3,4 @@ date,symbol,side,qty,entry,exit,pnl,exit_reason
 2026-12-14,MSFT,short,34.0,437.09,428.7921,282.13,target hit
 2026-12-14,SPY,short,21.0,706.078571,700.1705,124.07,closed by bot
 2026-12-15,UBER,short,254.0,59.34,0.0,0.0,still open
+2026-12-15,XOM,short,101.0,148.58,0.0,0.0,still open
