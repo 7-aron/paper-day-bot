@@ -38,8 +38,10 @@ broker together, so the exits work even between bot runs.
 
 GitHub Actions, no computer needed:
 
-- **Trade (paper)** runs every 10 minutes in US market hours. Each run reads the
-  account fresh from Alpaca, so a late or skipped run is harmless.
+- **Trading session (paper)** starts automatically before the US open each
+  weekday and checks every 5 minutes until everything is closed at the end of
+  the day. Each check reads the account fresh from Alpaca.
+- **Trade once (paper)** (run by hand) does a single check.
 - **Daily P&L report** runs at 21:15 UTC on weekdays. It writes
   `reports/DATE.md`, updates `trades.csv` and `equity.csv`, and opens a GitHub
   issue with the summary, which GitHub emails to you.
