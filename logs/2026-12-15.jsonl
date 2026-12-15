@@ -1,0 +1,2 @@
+{"time": "2026-12-15T14:55:22+00:00", "event": "enter", "symbol": "UBER", "side": "sell", "qty": 254, "ref_price": 59.43, "stop": 60.12, "target": 57.36, "risk_usd": 175.26, "why": "closed 59.42 below opening low 59.64 on 2.2x volume", "order_id": "81a5b2f1-d5f7-4800-98b0-dcbe1e598e79"}
+{"time": "2026-12-15T15:50:22+00:00", "event": "enter", "symbol": "XOM", "side": "sell", "qty": 101, "ref_price": 148.57, "stop": 149.51, "target": 145.75, "risk_usd": 94.94, "why": "closed 148.60 below opening low 149.03 on 2.3x volume", "order_id": "12930d17-8ff5-4d22-91df-6cf9e6580995"}
