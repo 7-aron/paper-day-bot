@@ -4,3 +4,6 @@ date,symbol,side,qty,entry,exit,pnl,exit_reason
 2026-12-14,SPY,short,21.0,706.078571,700.1705,124.07,closed by bot
 2026-12-15,UBER,short,254.0,59.34,0.0,0.0,still open
 2026-12-15,XOM,short,101.0,148.58,0.0,0.0,still open
+2026-12-16,BAC,short,348.0,43.64,43.99,-121.8,stop hit
+2026-12-16,XOM,short,103.0,146.307476,146.9033,-61.37,stop hit
+2026-12-16,AMZN,short,61.0,246.095902,248.4254,-142.1,stop hit
