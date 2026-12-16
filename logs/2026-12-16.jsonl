@@ -1,0 +1,5 @@
+{"time": "2026-12-16T14:30:10+00:00", "event": "close_leftover_position", "symbol": "UBER", "qty": "-254"}
+{"time": "2026-12-16T14:30:10+00:00", "event": "close_leftover_position", "symbol": "XOM", "qty": "-101"}
+{"time": "2026-12-16T14:50:23+00:00", "event": "enter", "symbol": "BAC", "side": "sell", "qty": 348, "ref_price": 43.63, "stop": 43.97, "target": 42.63, "risk_usd": 118.32, "why": "closed 43.55 below opening low 43.73 on 2.1x volume", "order_id": "9ff0df1b-cf2e-4a15-814c-16eb9376fdf5"}
+{"time": "2026-12-16T14:55:22+00:00", "event": "enter", "symbol": "XOM", "side": "sell", "qty": 103, "ref_price": 146.33, "stop": 146.9, "target": 144.62, "risk_usd": 58.71, "why": "closed 146.25 below opening low 146.35 on 2.3x volume", "order_id": "ae8bafc4-5e1b-46cc-93a8-467983e95604"}
+{"time": "2026-12-16T15:45:22+00:00", "event": "enter", "symbol": "AMZN", "side": "sell", "qty": 61, "ref_price": 246.03, "stop": 248.38, "target": 239.0, "risk_usd": 143.35, "why": "closed 246.03 below opening low 246.94 on 2.6x volume", "order_id": "2c71afea-e2c9-42cc-a7f3-1ecce07a6d4d"}
