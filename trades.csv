@@ -7,3 +7,6 @@ date,symbol,side,qty,entry,exit,pnl,exit_reason
 2026-12-16,BAC,short,348.0,43.64,43.99,-121.8,stop hit
 2026-12-16,XOM,short,103.0,146.307476,146.9033,-61.37,stop hit
 2026-12-16,AMZN,short,61.0,246.095902,248.4254,-142.1,stop hit
+2026-12-17,COIN,long,165.0,91.23,92.6599,235.93,closed by bot
+2026-12-17,SMCI,long,615.0,24.636455,25.23,365.03,closed by bot
+2026-12-17,META,long,21.0,708.16,703.6,-95.76,closed by bot
