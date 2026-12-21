@@ -10,3 +10,7 @@ date,symbol,side,qty,entry,exit,pnl,exit_reason
 2026-12-17,COIN,long,165.0,91.23,92.6599,235.93,closed by bot
 2026-12-17,SMCI,long,615.0,24.636455,25.23,365.03,closed by bot
 2026-12-17,META,long,21.0,708.16,703.6,-95.76,closed by bot
+2026-12-21,BAC,long,324.0,46.84,46.99,48.6,closed by bot
+2026-12-21,IWM,short,57.0,266.668947,267.66,-56.49,stop hit
+2026-12-21,QQQ,short,22.0,675.197273,676.29,-24.04,closed by bot
+2026-12-21,COST,short,14.0,1028.85,1034.36,-77.14,stop hit
