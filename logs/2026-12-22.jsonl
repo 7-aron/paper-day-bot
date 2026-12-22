@@ -1,0 +1,2 @@
+{"time": "2026-12-22T15:20:21+00:00", "event": "enter", "symbol": "MSFT", "side": "buy", "qty": 32, "ref_price": 461.43, "stop": 458.76, "target": 469.44, "risk_usd": 85.44, "why": "closed 461.42 above opening high 460.65 on 2.1x volume", "order_id": "d12e393a-a1a4-4605-ad3e-b0437460ba37"}
+{"time": "2026-12-22T15:35:21+00:00", "event": "enter", "symbol": "META", "side": "buy", "qty": 20, "ref_price": 732.18, "stop": 727.86, "target": 745.14, "risk_usd": 86.4, "why": "closed 732.13 above opening high 730.29 on 2.1x volume", "order_id": "960260c1-490c-4051-ac68-a8fda42e0e57"}
