@@ -1,0 +1,2 @@
+{"time": "2026-12-23T16:45:22+00:00", "event": "enter", "symbol": "PLTR", "side": "buy", "qty": 73, "ref_price": 207.78, "stop": 205.26, "target": 215.34, "risk_usd": 183.96, "why": "closed 207.84 above opening high 207.15 on 2.0x volume", "order_id": "7c3e68d0-27e5-4ef9-b795-ad34d196514b"}
+{"time": "2026-12-23T18:25:21+00:00", "event": "enter", "symbol": "QQQ", "side": "buy", "qty": 22, "ref_price": 674.31, "stop": 669.66, "target": 688.26, "risk_usd": 102.3, "why": "closed 674.37 above opening high 672.91 on 2.2x volume", "order_id": "9f0de7d5-27e5-4c48-aef9-f45183b119a9"}
