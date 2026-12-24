@@ -18,3 +18,8 @@ date,symbol,side,qty,entry,exit,pnl,exit_reason
 2026-12-22,META,long,20.0,732.28,732.07,-4.2,closed by bot
 2026-12-23,PLTR,long,73.0,207.83,207.7015,-9.38,closed by bot
 2026-12-23,QQQ,long,22.0,674.333636,675.7109,30.3,closed by bot
+2026-12-24,PLTR,long,72.0,209.15,208.2006,-68.36,stop hit
+2026-12-24,COIN,long,149.0,101.62,101.7295,16.32,closed by bot
+2026-12-24,IWM,long,56.0,268.36,268.33,-1.68,closed by bot
+2026-12-24,JPM,long,48.0,311.67,311.81,6.72,closed by bot
+2026-12-24,AVGO,long,37.0,400.87,398.6,-83.99,stop hit
