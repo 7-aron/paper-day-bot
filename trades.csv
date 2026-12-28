@@ -23,3 +23,6 @@ date,symbol,side,qty,entry,exit,pnl,exit_reason
 2026-12-24,IWM,long,56.0,268.36,268.33,-1.68,closed by bot
 2026-12-24,JPM,long,48.0,311.67,311.81,6.72,closed by bot
 2026-12-24,AVGO,long,37.0,400.87,398.6,-83.99,stop hit
+2026-12-28,PLTR,long,73.0,206.06,207.0877,75.02,closed by bot
+2026-12-28,AMZN,long,55.0,273.45,274.1398,37.94,closed by bot
+2026-12-28,META,long,20.0,730.34,729.107,-24.66,closed by bot
